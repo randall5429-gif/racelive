@@ -1,0 +1,500 @@
+/* web/css/parade.css */
+
+:root{
+  --slant: 18px;
+
+  --bg-band: rgba(20,20,20,0.90);
+  --yellow: #f2c300;
+
+  /* MUST match grid columns */
+  --leftSpineW: 170px;
+  --gateW: 160px;
+  --silkW: 190px;
+  --silkPad: 12px;
+
+  /* edge clean-up */
+  --topRowNudge: 18px;
+  --nameLeftPad: 22px;
+
+  /* ===== CLEAN BORDER (inside, subtle) ===== */
+  --edgeHi: rgba(255,255,255,0.28);
+  --edgeLo: rgba(0,0,0,0.35);
+  --edgeTop: rgba(255,255,255,0.12);
+  --edgeBottom: rgba(0,0,0,0.40);
+
+  /* ===== SHEEN ===== */
+  --sheenDur: 1800ms;
+  --sheenDelay: 60ms;
+  --sheenStrength: 1;
+  --sheenBand: 14%;
+
+  /* ===== TEXT FADE (constant speed) ===== */
+  --textFadeDur: 600ms;          /* constant, feels clean */
+  --textFadeDelay: 120ms;        /* delay after appear */
+  --textBrightStart: 0.90;       /* subtle “wake up” */
+  --textBrightEnd: 1.00;
+
+  /* ===== RHOMBUS BORDER ===== */
+  --rhBorderInset: 2px;
+  --rhBorderHi: rgba(255,255,255,0.35);
+  --rhBorderLo: rgba(0,0,0,0.45);
+  --rhBorderGold: rgba(255, 215, 0, 0.75);
+
+  /* ===== ACCESSIBLE TEXT (high contrast) ===== */
+  --paradeText: #b6ff2a;          /* bright lime for dark bands */
+  --paradeStroke: rgba(0,0,0,1);
+  --paradeShadow: 0 3px 8px rgba(0,0,0,0.90);
+  --paradeTextOnYellow: #0b2a7a;  /* deep navy for yellow boxes */
+  --paradeStrokeOnYellow: rgba(0,0,0,1);
+  --paradeShadowOnYellow: 0 2px 6px rgba(0,0,0,0.75);
+}
+
+html, body{
+  margin: 0;
+  padding: 0;
+  width: 1920px;
+  height: 1080px;
+  background: transparent;
+  overflow: hidden;
+  font-family: "League Spartan", Arial, sans-serif;
+}
+
+/* Fade system */
+#parade{
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 60px;
+  width: 1300px;
+
+  opacity: 0;
+  transition: opacity 1.00s ease;
+}
+#parade.fading-out{ transition: opacity 0.20s ease; }
+#parade.visible{ opacity: 1; }
+
+/* Global text treatment */
+#parade, #parade *{
+  color: var(--paradeText);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+
+  -webkit-text-stroke: 3px var(--paradeStroke);
+  paint-order: stroke fill;
+  text-shadow: var(--paradeShadow);
+}
+#parade img{
+  -webkit-text-stroke: 0 transparent;
+  text-shadow: none;
+}
+
+/* ===== Layout grid ===== */
+.grid{
+  display: grid;
+  grid-template-columns: var(--leftSpineW) 1fr var(--gateW) var(--silkW);
+  grid-template-rows: 56px 82px 64px 56px;
+  column-gap: 0;
+  row-gap: 0;
+  align-items: stretch;
+}
+
+/* ===== Base box ===== */
+.box{
+  background: var(--bg-band);
+  border: none;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+
+  font-style: italic;
+
+  /* overlap to "stick" */
+  margin-left: calc(var(--slant) * -1);
+
+  position: relative;
+  overflow: hidden; /* contain sheen */
+}
+
+/* Slanted/rhombus shape */
+.slant{
+  clip-path: polygon(
+    var(--slant) 0%,
+    100% 0%,
+    calc(100% - var(--slant)) 100%,
+    0% 100%
+  );
+}
+
+/* Leftmost anchored */
+.raceBox,
+.horseNoBox{
+  margin-left: 0;
+}
+
+/* ===== Row 1 ===== */
+.raceBox{
+  grid-column: 1;
+  grid-row: 1;
+
+  transform: translateX(var(--topRowNudge));
+  justify-content: center;
+
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  background: #260ca9;
+
+  position: relative;
+  z-index: 30;
+}
+
+.handicapBox{
+  grid-column: 2 / 3;
+  grid-row: 1;
+
+  transform: translateX(var(--topRowNudge));
+
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  justify-content: center;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  margin-left: calc(var(--slant) * -1);
+  padding-right: 18px;
+
+  position: relative;
+  z-index: 20;
+}
+
+/* Gate */
+.gateBox{
+  grid-column: 3 / 4;
+  grid-row: 2;
+
+  justify-content: center;
+
+  background: var(--yellow);
+  font-weight: 900;
+  font-size: 50px;
+  letter-spacing: 0.02em;
+
+  position: relative;
+  z-index: 900;
+
+  margin-left: calc(var(--slant) * -1);
+  margin-right: calc(var(--slant) * -1);
+
+  clip-path: polygon(
+    var(--slant) 0%,
+    100% 0%,
+    100% 100%,
+    0% 100%
+  );
+}
+
+.gateBox,
+.gateBox *,
+.horseNoBox,
+.horseNoBox *{
+  color: var(--paradeTextOnYellow);
+  -webkit-text-stroke: 3px var(--paradeStrokeOnYellow);
+  text-shadow: var(--paradeShadowOnYellow);
+}
+
+/* Silk */
+.silkBox{
+  grid-column: 4;
+  grid-row: 2 / 5;
+
+  justify-content: center;
+  padding: 8px;
+
+  background: #1f1f1f;
+
+  margin-left: calc(var(--slant) * -1);
+
+  position: relative;
+  z-index: 999;
+
+  overflow: hidden;
+  clip-path: none !important;
+}
+#silk{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Horse number */
+.horseNoBox{
+  grid-column: 1;
+  grid-row: 2 / 4;
+
+  justify-content: center;
+
+  background: var(--yellow);
+
+  font-weight: 900;
+  font-size: 110px;
+  line-height: 1;
+
+  position: relative;
+  z-index: 90;
+}
+
+/* Horse name (opaque) */
+.horseNameBox{
+  grid-column: 2 / 5;
+  grid-row: 2;
+
+  padding-left: var(--nameLeftPad);
+  padding-right: calc(var(--gateW) + var(--silkW) + var(--silkPad));
+
+  background: #1f1f1f;
+
+  font-weight: 900;
+  font-size: 50px;
+  letter-spacing: 0.01em;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  position: relative;
+  z-index: 10;
+
+  margin-left: calc(var(--slant) * -1);
+}
+
+/* Jockey row */
+.jockeyNameBox{
+  grid-column: 2 / 5;
+  grid-row: 3;
+
+  background: var(--bg-band);
+
+  clip-path: none !important;
+  margin-left: calc(var(--slant) * -1);
+
+  padding-left: var(--nameLeftPad);
+  padding-right: calc(var(--silkW) + var(--silkPad));
+
+  display: grid;
+  grid-template-columns: 1fr var(--gateW);
+  align-items: center;
+
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 0.01em;
+
+  white-space: nowrap;
+  overflow: hidden;
+  position: relative;
+  z-index: 12;
+}
+
+#jockeyNameText{
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 900px;
+  font-size: 40px;
+}
+#jockeyWeightText{
+  justify-self: center;
+  font-size: 40px;
+  font-weight: 900;
+}
+
+/* Subtle text backing for legibility on dark bands */
+#raceText,
+#handicapText,
+#horseNameText,
+#jockeyNameText,
+#jockeyWeightText,
+#stableText{
+  background: rgba(0,0,0,0.35);
+  padding: 0 6px;
+  border-radius: 4px;
+  box-decoration-break: clone;
+}
+
+/* Stable */
+.stableBox{
+  grid-column: 1 / 4;
+  grid-row: 4;
+
+  background: var(--bg-band);
+
+  clip-path: none !important;
+  margin-left: 0 !important;
+
+  padding-left: 14px;
+  padding-right: 14px;
+
+  font-weight: 800;
+  font-size: 40px;
+  opacity: 0.95;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  position: relative;
+  z-index: 15;
+}
+
+/* Separator lines */
+.handicapBox,
+.horseNameBox,
+.jockeyNameBox,
+.stableBox{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.10),
+    inset 0 -1px 0 rgba(0,0,0,0.45);
+}
+
+/* ============================================================
+   CLEAN INSIDE EDGE (broadcast style)
+   Apply to: horseNo, horseName, jockeyName, silkBox
+   ============================================================ */
+.horseNoBox,
+.horseNameBox,
+.jockeyNameBox,
+.silkBox{
+  box-shadow:
+    inset 0 0 0 1px var(--edgeHi),
+    inset 0 0 0 2px var(--edgeLo),
+    inset 0 1px 0 var(--edgeTop),
+    inset 0 -1px 0 var(--edgeBottom);
+}
+
+/* ============================================================
+   SHEEN LAYER (ON TOP of text & borders)
+   - We put sheen ::after above everything in the box
+   - And force children below it
+   ============================================================ */
+.box > *{
+  position: relative;
+  z-index: 2; /* text + images */
+}
+
+/* Use ::after for sheen so it's always above */
+.horseNoBox::after,
+.horseNameBox::after,
+.jockeyNameBox::after,
+.silkBox::after,
+.gateBox::after,
+.stableBox::after{
+  content:"";
+  position:absolute;
+  inset:-40px;
+  pointer-events:none;
+  opacity: 0;
+
+  background: linear-gradient(115deg,
+    rgba(255,255,255,0.00) 0%,
+    rgba(255,255,255,0.00) calc(50% - var(--sheenBand)),
+    rgba(255,255,255,var(--sheenStrength)) 50%,
+    rgba(255,255,255,0.00) calc(50% + var(--sheenBand)),
+    rgba(255,255,255,0.00) 100%);
+
+  transform: translateX(-55%);
+  mix-blend-mode: screen;
+
+  z-index: 5; /* sheen on top */
+}
+
+#parade.visible .horseNoBox::after,
+#parade.visible .horseNameBox::after,
+#parade.visible .jockeyNameBox::after,
+#parade.visible .silkBox::after,
+#parade.visible .gateBox::after,
+#parade.visible .stableBox::after{
+  animation: torchSheen var(--sheenDur) ease-out var(--sheenDelay) 1;
+}
+
+@keyframes torchSheen{
+  0%   { opacity: 0; transform: translateX(-60%); }
+  10%  { opacity: 1; }
+  100% { opacity: 0; transform: translateX(60%); }
+}
+
+/* ============================================================
+   TEXT FADE-IN (constant speed)
+   NOTE: no base opacity:0 (prevents snap on fade-out)
+   ============================================================ */
+@keyframes textFadeInLinear{
+  from { opacity: 0; filter: brightness(var(--textBrightStart)); }
+  to   { opacity: 1; filter: brightness(var(--textBrightEnd)); }
+}
+
+/* default = visible (prevents fade-out snap) */
+#raceText,
+#handicapText,
+#gateText,
+#horseNoText,
+#horseNameText,
+#stableText,
+#jockeyNameText,
+#jockeyWeightText,
+#silk{
+  opacity: 1;
+}
+
+/* animate in on visible */
+#parade.visible #raceText,
+#parade.visible #handicapText,
+#parade.visible #gateText,
+#parade.visible #horseNoText,
+#parade.visible #horseNameText,
+#parade.visible #stableText,
+#parade.visible #jockeyNameText,
+#parade.visible #jockeyWeightText,
+#parade.visible #silk{
+  animation: textFadeInLinear var(--textFadeDur) linear var(--textFadeDelay) 1 both;
+}
+
+/* ============================================================
+   RHOMBUS INNER BORDER (does NOT affect layout)
+   ============================================================ */
+.rhBorder{
+  position: relative;
+  overflow: hidden;
+}
+
+.rhBorder::after{
+  content:"";
+  position:absolute;
+  inset: var(--rhBorderInset);
+  pointer-events:none;
+
+  clip-path: polygon(
+    var(--slant) 0%,
+    100% 0%,
+    calc(100% - var(--slant)) 100%,
+    0% 100%
+  );
+
+  box-shadow:
+    inset 0 0 0 1px var(--rhBorderGold),
+    inset 0 0 0 2px rgba(0,0,0,0.35),
+    inset 0 1px 0 var(--rhBorderHi),
+    inset 0 -1px 0 var(--rhBorderLo);
+
+  z-index: 3;
+}
+
+.rhBorder > *{
+  position: relative;
+  z-index: 4;
+}

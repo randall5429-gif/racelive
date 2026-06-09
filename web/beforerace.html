@@ -1,0 +1,113 @@
+<!-- web/beforerace.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RSTC Before Race</title>
+
+  <link rel="stylesheet" href="/web/css/beforerace.css">
+</head>
+
+<body>
+  <div id="stage">
+
+    <!-- LEFT TOP: Sponsors -->
+    <div id="sponsorBox" class="box sponsorBox is-hidden">
+      <div class="boxTitle" id="sponsorTitle">Sponsors</div>
+      <div class="boxBody" id="sponsorBody"></div>
+    </div>
+
+    <!-- LEFT TOP: Late Scratchings -->
+    <div id="lateScratchBox" class="box lateScratchBox is-hidden">
+      <div class="boxTitle" id="lateScratchTitle">Late Scratchings:</div>
+      <div class="boxBody" id="lateScratchBody"></div>
+    </div>
+
+    <!-- RIGHT TOP: Minutes-to-Race (top layer) -->
+    <div id="mtrBox" class="box mtrBox is-hidden">
+      <div class="mtrTime" id="mtrTime">05:00</div>
+      <div class="mtrTitle" id="mtrTitle">MINUTES TO RACE 1</div>
+      <div class="mtrSub" id="mtrSub">Please place your bets early</div>
+    </div>
+
+    <!-- MID: Announcement (behind countdown, above bottom bar) -->
+    <div id="annBox" class="box annBox is-hidden">
+      <div class="annInner">
+        <div class="annTrack" id="annTrack">
+          <div class="annText" id="annText"></div>
+          <div class="annText annClone" id="annTextClone"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM STRIP (slides up/down as one unit) -->
+    <div id="bottomBar" class="bottomBar is-hidden">
+
+      <!-- Box 1: Selections -->
+      <div class="box selectionsBox">
+        <div class="boxTitle" id="selTitle">Selections</div>
+        <div class="selLines" id="selLines"></div>
+      </div>
+
+      <!-- Box 2: Logo -->
+      <div class="box logoBox">
+        <img id="clubLogo" alt="logo" />
+      </div>
+
+      <!-- Box 3: Silk + label_no -->
+      <div class="box silkBox">
+        <div class="silkWrap">
+          <img id="silkImg" alt="silk" />
+        </div>
+        <div class="silkNo" id="silkNo">1</div>
+      </div>
+
+      <!-- Box 4: Horse + gate + stats -->
+      <div class="box horseBox">
+        <div class="horseTop">
+          <div class="horseName" id="horseName">—</div>
+          <div class="horseGate" id="horseGate">[—]</div>
+        </div>
+
+        <div class="statsRow">
+          <div class="stat">
+            <div class="statLbl">FORM</div>
+            <div class="statVal" id="statForm">—</div>
+          </div>
+          <div class="stat">
+            <div class="statLbl">STARTS</div>
+            <div class="statVal" id="statStarts">—</div>
+          </div>
+          <div class="stat">
+            <div class="statLbl">1st</div>
+            <div class="statVal" id="statWin">—</div>
+          </div>
+          <div class="stat">
+            <div class="statLbl">2nd</div>
+            <div class="statVal" id="statSecond">—</div>
+          </div>
+          <div class="stat">
+            <div class="statLbl">3rd</div>
+            <div class="statVal" id="statThird">—</div>
+          </div>
+          <div class="stat statWide">
+            <div class="statLbl">Stakes</div>
+            <div class="statVal" id="statStakes">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Box 5: JOT -->
+      <div class="box jotBox">
+        <div class="jotLine"><span class="jotKey">J -</span> <span id="jotJockey">—</span></div>
+        <div class="jotLine"><span class="jotKey">O -</span> <span id="jotStable">—</span></div>
+        <div class="jotLine"><span class="jotKey">T -</span> <span id="jotTrainer">—</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="/web/js/beforerace.js"></script>
+</body>
+</html>

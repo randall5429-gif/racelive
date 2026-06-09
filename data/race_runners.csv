@@ -1,0 +1,12 @@
+sort_no,label_no,status,horse_name,chinese_horse_name,rating,jockey,stable,trainer,jockey_changed,jockey_weight,last_race,form,runs,wins,second,third,stakes,gate_no,prev_weight,current_weight,silk_png
+1,1,RUNNER,DYNAMITE,炸药,1,LAIDIN J,Julan bin Gadis @ Kadis,,NO,56.5,26.04.26,85425,43,5,3,2,30270,4,282,,assets/silks/DYNAMITE.png
+2,2,RUNNER,TRITEN,三通,1,FAZREY,T.P Stable,,NO,55.0,26.04.26,07434,64,6,2,4,28550,10,336,,assets/silks/TRITEN.png
+3,3,RUNNER,SEAWORLD,海洋世界,2,ABUL,AB Stable,,NO,54.0,12.04.26,00D70,32,4,2,X,22375,7,280,,assets/silks/SEAWORLD.png
+4,4,RUNNER,IMPIAN DUA,第二夢想,1,CLINTON,AB Stable,,NO,54.0,10.05.26,00743,65,6,1,5,27425,5,309,,assets/silks/IMPIAN DUA.png
+5,5,RUNNER,CRYSTAL KNIGHT,水晶骑士,1,VIGI,Bakuda Stable,,NO,53.0*,10.05.26,29552,7,X,2,X,4015,8,287,,assets/silks/CRYSTAL KNIGHT.png
+6,6,RUNNER,NAKATA,中田,1,FAZLI D,Kedamaian Stable,,NO,53.0*,26.04.26,8,1,X,X,X,,3,279,,assets/silks/NAKATA.png
+7,7,RUNNER,SRI KOTA,斯里科塔,1,HAFIZ,Datu Stable,,NO,53.0*,26.04.26,0D690,12,1,1,1,6330,11,243,,assets/silks/SRI KOTA.png
+8,8,RUNNER,FAIR LADY,窈窕淑女,1,A RAHIM,Kota Marudu Stable,,NO,52.0*,10.05.26,9142,4,1,1,X,4875,2,258,,assets/silks/FAIR LADY.png
+9,9,RUNNER,ANAK BAHGIA,幸福儿,1,APP.AMIRHAN,Family Stable,,NO,51.0*,10.05.26,09003,15,2,X,2,8725,9,275,,assets/silks/ANAK BAHGIA.png
+10,10,RUNNER,GADIS MANJA,亲热小女,2,MAZLAN I,Tamu Stable,,NO,48.5*,12.04.26,00D00,7,1,X,X,4475,12,264,,assets/silks/GADIS MANJA.png
+11,11,RUNNER,FIKI FIKI,菲基菲基,1,ROGLEH,Sairan Stable,,NO,48.0,26.04.26,44527,42,1,5,2,8945,6,255,,assets/silks/FIKI FIKI.png

@@ -1,0 +1,77 @@
+{
+  "autoLoop": true,
+  "secondsPerView": 10,
+  "showEA": true,
+  "rc_visible": true,
+  "announcementOn": true,
+  "announcementText": "TAMBALANG RACE 1 QAT C/F: RM800 NETT                    TAMBALANG RACE 1 QAT C/F: RM800 NETT                    TAMBALANG RACE 1 QAT C/F: RM800 NETT                    TAMBALANG RACE 1 QAT C/F: RM800 NETT                    ",
+  "announcementSpeed": 110,
+  "br_visible": false,
+  "br_autoLoop": true,
+  "br_secondsPerView": 10,
+  "br_runner_reset_at": 1780742271404,
+  "br_selection_sets": [
+    {
+      "name": "RSTC",
+      "enabled": true,
+      "horses": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "name": "James",
+      "enabled": false,
+      "horses": []
+    },
+    {
+      "name": "Daily Exp.",
+      "enabled": true,
+      "horses": []
+    }
+  ],
+  "br_sponsorOn": false,
+  "br_sponsorLogos": [],
+  "br_sponsorSeconds": 6,
+  "br_lateScratchOn": false,
+  "br_lateScratchLabels": [],
+  "br_announcementOn": false,
+  "br_announcementText": "TAMBALANG RACE 4 TRF C/F: RM1,698.00 GROSS                    TAMBALANG RACE 4 TRF C/F: RM1,698.00 GROSS                    TAMBALANG RACE 4 TRF C/F: RM1,698.00 GROSS                    TAMBALANG RACE 4 TRF C/F: RM1,698.00 GROSS                    TAMBALANG RACE 4 TRF C/F: RM1,698.00 GROSS                    ",
+  "br_announcementSpeed": 100,
+  "mtr_visible": false,
+  "mtr_start_seconds": 300,
+  "mtr_started_at": 0,
+  "dr_visible": true,
+  "dr_place_visible": false,
+  "dr_winner_visible": false,
+  "dr_winner_label": "1",
+  "dr_unofficial_visible": false,
+  "dr_unofficial_placings": [
+    "",
+    "",
+    "",
+    ""
+  ],
+  "dr_timer_running": false,
+  "dr_timer_base_ms": 0,
+  "dr_timer_started_at": 0,
+  "dr_placings": [
+    "",
+    "",
+    "",
+    ""
+  ],
+  "pr_visible": true,
+  "pr_reset_at": 1776571853634,
+  "pr_fullscreen": false,
+  "pr_box_visible": true,
+  "pr_box_reset_at": 1776571853634,
+  "pr_full_visible": false,
+  "pr_full_reset_at": 1776571843914,
+  "or_visible": true,
+  "dr_startersOn": true,
+  "parade_index": 7,
+  "parade_visible": false
+}

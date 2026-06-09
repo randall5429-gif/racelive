@@ -1,0 +1,466 @@
+/* web/css/racecard.css */
+
+/* =========================
+   GLOBAL
+========================= */
+* { box-sizing: border-box; }
+
+html, body{
+  margin:0;
+  padding:0;
+  width:1920px;
+  height:1080px;
+  overflow:hidden;
+  background: transparent;
+
+  /* DEFAULT FONT */
+  font-family: 'Exo', Arial, sans-serif;
+  color:#fff;
+}
+
+:root{
+  /* Center the whole graphic horizontally; tweak --topShift to move down */
+  --w: 1820px;
+  --left: calc((1920px - var(--w)) / 2);
+  --topShift: 14px;                /* ✅ move everything down slightly */
+
+  --headerTop: calc(34px + var(--topShift));
+  --headerH: 140px;
+
+  --cardTop: calc(230px + var(--topShift));
+
+  --colHeaderH: 78px;
+  --pagesH: 620px;
+  --rowH: 152px;
+
+  --gapBelowCard: 18px;
+
+  /* fixed left blocks */
+  --numW: 110px;
+  --silkW: 90px;
+  --silkGap: 16px;
+  --nameGap: 16px;
+
+  /* widths MUST sum to 1412 */
+  --nameW: 560px;
+  --midW: 240px;
+  --jkyW: 510px;
+  --endW: 240px;
+
+  --radius: 16px;
+
+  --padL: 18px;
+  --padR: 18px;
+
+  /* text outline for white text */
+  --white-outline:
+    -2px -2px 0 #000,
+    0 -2px 0 #000,
+    2px -2px 0 #000,
+    -2px 0 0 #000,
+    2px 0 0 #000,
+    -2px 2px 0 #000,
+    0 2px 0 #000,
+    2px 2px 0 #000;
+}
+
+#wrap{
+  width:1920px;
+  height:1080px;
+  position:relative;
+}
+.is-hidden{
+  visibility: hidden;
+}
+
+/* =========================
+   HEADER (League Spartan, ITALIC)
+========================= */
+#header{
+  position:absolute;
+  left: var(--left);
+  top: var(--headerTop);
+  width: var(--w);
+  height: var(--headerH);
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+
+  padding: 18px 26px;
+
+  /* keep your header vibe */
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 48%, rgba(0,0,0,0.12) 100%),
+    rgba(120,0,0,1);
+  border-radius: var(--radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.18),
+    inset 0 -1px 0 rgba(0,0,0,0.35);
+}
+
+/* Header font override */
+#raceNo,
+#raceTitleLine1,
+#raceTitleLine2,
+#raceMetaLine1,
+#raceMetaLine2{
+  font-family: 'League Spartan', 'Exo', Arial, sans-serif;
+  font-style: italic;
+  letter-spacing: 1px;
+  text-shadow: var(--white-outline);
+}
+
+/* LEFT */
+#headerLeft{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  min-width:0;
+  flex: 1 1 auto;
+}
+
+#raceNo{
+  font-size: 88px;
+  font-weight: 900;
+  flex: 0 0 auto;
+  color: #f4c542;
+  text-shadow:
+    -2px -2px 0 #000,
+    0 -2px 0 #000,
+    2px -2px 0 #000,
+    -2px 0 0 #000,
+    2px 0 0 #000,
+    -2px 2px 0 #000,
+    0 2px 0 #000,
+    2px 2px 0 #000;
+}
+
+#raceTitleWrap{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  line-height:1.05;
+  min-width:0;
+  flex: 1 1 auto;
+
+  /* you wanted title shifted right (not whole graphic) */
+  padding-left: 88px;
+}
+
+#raceTitleLine1{
+  font-size: 58px;
+  font-weight: 900;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  width: 100%;
+}
+
+#raceTitleLine2{
+  margin-top:6px;
+  font-size: 46px;
+  font-weight: 900;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  opacity:0.95;
+}
+
+/* RIGHT */
+#raceMetaWrap{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  justify-content:center;
+  line-height:1.1;
+  min-width:0;
+  flex: 0 0 auto;
+}
+
+#raceMetaLine1{
+  font-size: 46px;
+  font-weight: 900;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+#raceMetaLine2{
+  margin-top:6px;
+  font-size: 40px;
+  font-weight: 900;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  opacity:0.95;
+}
+
+/* =========================
+   CARD
+========================= */
+#card{
+  position:absolute;
+  left: var(--left);
+  top: var(--cardTop);
+  width: var(--w);
+
+  border-radius: var(--radius);
+  overflow:hidden;
+
+  /* darker boxes but not opaque */
+  background: rgba(0,0,0,0.50);
+}
+
+/* =========================
+   COLUMN HEADER (Exo)
+========================= */
+#colHeader{
+  height: var(--colHeaderH);
+  display:flex;
+  align-items:center;
+
+  padding-left: var(--padL);
+  padding-right: var(--padR);
+
+  background: rgba(160,0,0,0.90);
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  position: relative;
+  text-shadow: var(--white-outline);
+}
+
+#colHeader::after{
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 2px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(244,197,66,0.2) 0%, rgba(244,197,66,0.9) 50%, rgba(244,197,66,0.2) 100%);
+  box-shadow: 0 0 8px rgba(244,197,66,0.45);
+  pointer-events: none;
+}
+
+/* spacer = num + silk gap + silk + name gap */
+.h-spacer{
+  flex: 0 0 calc(var(--numW) + var(--silkGap) + var(--silkW) + var(--nameGap));
+  min-width:0;
+}
+
+.h-name{ flex: 0 0 var(--nameW); min-width:0; }
+.h-mid { flex: 0 0 var(--midW);  min-width:0; text-align:center; }
+.h-jky { flex: 0 0 var(--jkyW);  min-width:0; text-align:center; }
+.h-end { flex: 0 0 var(--endW);  min-width:0; text-align:center; }
+
+/* =========================
+   PAGES
+========================= */
+#pages{
+  position:relative;
+  height: var(--pagesH);
+}
+
+.page{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition: opacity 0.45s ease;
+}
+
+.page.show{ opacity:1; }
+
+.rows{
+  display:flex;
+  flex-direction:column;
+}
+
+/* =========================
+   ROWS (Exo)
+========================= */
+.row{
+  width:100%;
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+
+  height: var(--rowH);
+
+  padding-left: var(--padL);
+  padding-right: var(--padR);
+
+  border-top: 2px solid rgba(255,255,255,0.10);
+
+  /* darker boxes but still see background */
+  background: linear-gradient(90deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.45) 60%, rgba(0,0,0,0.60) 100%);
+
+  overflow:hidden;
+  text-shadow: var(--white-outline);
+}
+
+.row:nth-child(even){
+  background: linear-gradient(90deg, rgba(0,0,0,0.54) 0%, rgba(0,0,0,0.38) 60%, rgba(0,0,0,0.55) 100%);
+}
+
+.row.scr{
+  background: rgba(120,0,0,0.45);
+}
+
+/* ✅ Highlight ONLY the jockey CELL (never affects prev_weight) */
+.jky.isJkyChanged{
+  color: #ffd400;
+}
+
+/* number */
+.numBox{
+  flex: 0 0 var(--numW);
+  width: var(--numW);
+  min-width:0;
+  height: 106px;
+
+  border-radius: 10px;
+  background: rgba(160,0,0,0.92);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size: 60px;
+  font-weight: 900;
+}
+
+/* silk */
+.silk{
+  flex: 0 0 var(--silkW);
+  width: var(--silkW);
+  min-width:0;
+  height: 106px;
+
+  margin-left: var(--silkGap);
+  object-fit: contain;
+}
+
+.silkSpacer{
+  flex: 0 0 var(--silkW);
+  width: var(--silkW);
+  min-width:0;
+  height: 106px;
+  margin-left: var(--silkGap);
+}
+
+/* cells */
+.name, .mid, .jky, .end{
+  min-width:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:clip;
+  font-weight:900;
+  font-size: 32px;
+}
+
+/* name */
+.name{
+  flex: 0 0 var(--nameW);
+  width: var(--nameW);
+  margin-left: var(--nameGap);
+  letter-spacing: 0.8px;
+  font-size: 36px;
+}
+
+.row.scr .name{
+  color:#ff3b3b;
+}
+
+/* columns */
+.mid{
+  flex: 0 0 var(--midW);
+  width: var(--midW);
+  text-align:center;
+}
+
+.jky{
+  flex: 0 0 var(--jkyW);
+  width: var(--jkyW);
+  text-align:center;
+}
+
+.end{
+  flex: 0 0 var(--endW);
+  width: var(--endW);
+  text-align:center;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+
+/* =========================
+   ANNOUNCEMENT (opaque red + preserve spaces + marquee)
+========================= */
+#announcement{
+  position:absolute;
+  left: var(--left);
+  top: calc(var(--cardTop) + var(--colHeaderH) + var(--pagesH) + var(--gapBelowCard));
+  width: var(--w);
+
+  padding: 14px 18px;
+  border-radius: 12px;
+
+  /* ✅ red like header, fully opaque */
+  background: rgba(160,0,0,1);
+
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 260ms ease, transform 260ms ease;
+
+  pointer-events: none;
+}
+
+#announcement.on{
+  opacity: 1;
+  transform: translateY(0px);
+  pointer-events: auto;
+}
+
+#announcement.off{
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+#announcementClip{
+  width: 100%;
+  overflow: hidden;
+}
+
+#announcementTrack{
+  display:flex;
+  align-items:center;
+  gap: var(--annGap, 80px);
+  will-change: transform;
+}
+
+#announcementText,
+#announcementTextClone{
+  font-size: 34px;
+  font-weight: 900;
+
+  /* ✅ preserve spaces EXACTLY */
+  white-space: pre;
+
+  flex: 0 0 auto;
+}
+
+/* Marquee animation (distance/duration set by JS) */
+#announcementTrack.marquee{
+  animation-name: annMarquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-duration: var(--annDur, 10s);
+  animation-fill-mode: both;
+}
+
+@keyframes annMarquee{
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(var(--annLoopDist, 0px) * -1)); }
+}

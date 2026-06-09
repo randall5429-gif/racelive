@@ -1,0 +1,356 @@
+/* web/css/pre_results.css */
+
+:root{
+  --pr-font-body: Arial, Helvetica, sans-serif;
+  --pr-font-display: Arial, Helvetica, sans-serif;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  margin:0;
+  overflow:hidden;
+  background: transparent;
+  font-family: var(--pr-font-body);
+}
+
+#stage{
+  position:relative;
+  width:100vw;
+  height:100vh;
+  perspective:1200px;
+}
+
+.prResultsBox,
+.prResultsFull{
+  position:absolute;
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  opacity:0;
+  pointer-events:none;
+}
+
+.prResultsBox.is-visible,
+.prResultsFull.is-visible{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.prResultsBox{
+  left:0;
+  bottom:0;
+  width:720px;
+  transform-origin:left center;
+  transform:scaleX(0);
+  transition:transform 300ms ease, opacity 200ms ease;
+}
+
+.prResultsBox.is-visible{
+  transform:scaleX(1);
+}
+
+.prResultsFull{
+  left:50%;
+  bottom:50%;
+  width:80vw;
+  height:80vh;
+  transform:translate(-50%, 50%);
+  transform-style:preserve-3d;
+  border-radius:16px;
+  box-shadow:
+    0 22px 40px rgba(0,0,0,0.45),
+    0 6px 16px rgba(0,0,0,0.35);
+}
+
+.prResultsFull.is-visible{
+  animation:float3d 12s ease-in-out infinite;
+}
+
+@keyframes float3d{
+  0%{
+    transform:translate(-50%, 50%) rotateY(-1deg) rotateX(0.5deg);
+  }
+  50%{
+    transform:translate(-50%, 50%) rotateY(1deg) rotateX(-0.5deg);
+  }
+  100%{
+    transform:translate(-50%, 50%) rotateY(-1deg) rotateX(0.5deg);
+  }
+}
+
+.prBoxHeader,
+.prFullHeader{
+  background: linear-gradient(180deg, #2b7ab2 0%, #145a9c 100%);
+  color:#fff;
+  font-family:var(--pr-font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  text-align:center;
+  letter-spacing: 1.2px;
+  text-shadow:
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
+}
+
+.prBoxHeader{
+  padding:10px 16px;
+}
+
+.prFullHeader{
+  font-size:28px;
+  padding:14px 20px;
+  border-radius:16px 16px 0 0;
+}
+
+.prBoxTable,
+.prFullTable{
+  background: rgba(0,0,0,0.95);
+  border: 2px solid rgba(255,255,255,0.2);
+  color:#fff;
+}
+
+.prBoxTable{
+  border-radius:0 0 12px 12px;
+  padding:10px 12px 12px;
+  --pr-box-row-height:48px;
+}
+
+.prFullTable{
+  height:calc(80vh - 58px);
+  border-radius:0 0 16px 16px;
+  padding:16px 20px;
+  --pr-full-row-height:54px;
+  overflow:hidden;
+}
+
+.prBoxRow,
+.prFullRow{
+  display:grid;
+  align-items:center;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.prBoxRow{
+  grid-template-columns:62px 14px 82px 14px minmax(0, 1fr) 14px 92px;
+  gap:4px;
+  padding:8px 4px;
+  min-height:var(--pr-box-row-height);
+}
+
+.prFullRow{
+  grid-template-columns:90px 120px 1.9fr 200px 120px;
+  gap:16px;
+  padding:10px 8px;
+  min-height:var(--pr-full-row-height);
+}
+
+.prBoxRow > div,
+.prFullRow > div{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.prBoxRow:not(.prBoxRowHead) .prBoxCellName,
+.prFullRow:not(.prFullRowHead) .prFullCellName{
+  justify-content:flex-start;
+}
+
+.prBoxRowHead > div,
+.prFullRowHead > div{
+  justify-content:center;
+  text-align:center;
+}
+
+.prBoxRow:last-child,
+.prFullRow:last-child{
+  border-bottom: none;
+}
+
+.prBoxRows .prBoxRow:nth-child(odd),
+#prRowsFull .prFullRow:nth-child(odd){
+  background: rgba(255,255,255,0.40);
+  border-top: 1px solid rgba(255,255,255,0.22);
+  border-bottom: 1px solid rgba(255,255,255,0.22);
+}
+
+.prBoxRowHead,
+.prFullRowHead{
+  font-family:var(--pr-font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  color:#fff;
+  border-bottom: 2px solid rgba(255,255,255,0.2);
+  padding-top: 2px;
+  padding-bottom: 8px;
+  letter-spacing: 0.6px;
+  text-shadow:
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
+}
+
+.prBoxRowHead{
+  font-size:14px;
+  padding-bottom:10px;
+}
+
+.prFullRowHead{
+  font-size:20px;
+  padding-bottom:10px;
+}
+
+.prBoxRowsViewport,
+.prFullRowsViewport{
+  overflow: hidden;
+  height: auto;
+}
+
+.prBoxRows,
+#prRowsFull{
+  transition: transform 500ms ease;
+  will-change: transform;
+}
+
+.prBoxCell,
+.prFullCell{
+  font-family:var(--pr-font-body);
+  font-weight: 800;
+  text-shadow:
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
+}
+
+.prBoxCellNo,
+.prBoxCellName,
+.prBoxCellTime,
+.prBoxCellMargin,
+.prBoxCellPlace{
+  font-size:24px;
+}
+
+.prBoxCellPlace,
+.prBoxCellTime{
+  font-size:20px;
+}
+
+.prFullCellNo,
+.prFullCellName,
+.prFullCellTime,
+.prFullCellMargin,
+.prFullCellPlace{
+  font-size:34px;
+}
+
+.prBoxCellNo,
+.prFullCellNo{
+  font-size: 20px;
+  font-style: italic;
+  color:#f4c542;
+  text-shadow:
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
+}
+
+.prBoxCellNo{
+  min-width:54px;
+  margin:0 auto;
+  padding:4px 8px;
+  border-radius:6px;
+  background:#fff;
+  color:#111;
+  font-size:19px;
+  font-style:normal;
+  text-shadow:none;
+  box-shadow:0 2px 6px rgba(0,0,0,0.28);
+}
+
+.prBoxCellNo.is-empty{
+  min-width:0;
+  padding:0;
+  background:transparent;
+  box-shadow:none;
+  color:transparent;
+}
+
+.prFullCellNo{
+  font-size:34px;
+}
+
+.prBoxCellName,
+.prFullCellName{
+  color:#f4c542;
+  text-shadow:
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prNameText{
+  display:inline-block;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.prBoxCellTime,
+.prBoxCellMargin,
+.prFullCellTime,
+.prFullCellMargin{
+  text-align:center;
+  color:#f4c542;
+  text-shadow:
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
+}
+
+.prBoxCellMargin,
+.prFullCellMargin{
+  text-transform: uppercase;
+}
+
+.prBoxCellPlace,
+.prFullCellPlace{
+  font-family:var(--pr-font-display);
+  text-align:center;
+  color:#f4c542;
+  text-shadow:
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
+}
+
+.prBoxSep{
+  color:rgba(255,255,255,0.9);
+  font-size:24px;
+  font-weight:900;
+  text-shadow:
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
+}
+
+.prBoxSep.is-hidden{
+  opacity:0;
+  text-shadow:none;
+}
+
+.prBoxRowHead .prBoxSep{
+  font-size:18px;
+}

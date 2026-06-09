@@ -1,0 +1,49 @@
+<!-- web/official_results.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RSTC Official Results</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800;900&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/web/css/official_results.css">
+</head>
+<body>
+  <div id="stage">
+    <div id="orResults" class="orResults is-hidden">
+      <div class="orHeader">
+        <div id="orHeaderLeft" class="orHeaderLeft">OFFICIAL RESULTS</div>
+        <div class="orHeaderRight">
+          <div id="orRaceTitle">RACE TITLE</div>
+          <div id="orRaceNo">RACE 0</div>
+        </div>
+      </div>
+
+      <div class="orBody">
+        <div class="orTable">
+        <div id="orClearStatus" class="orClearStatus orClearFloat">NOT CLEAR</div>
+          <div class="orRow orRowHead">
+            <div class="orHeadPos">Position</div>
+            <div class="orHeadHorse">Horse No./Name</div>
+            <div class="orHeadMargin">Margins</div>
+            <div class="orHeadTime">Winning Time</div>
+          </div>
+          <div id="orRows"></div>
+        </div>
+      </div>
+
+      <div class="orPools">
+        <div class="orPoolsList" id="orPoolsList"></div>
+      </div>
+
+      <div class="orScratchings">
+        <div class="orScratchLabel">SCRATCHINGS:</div>
+        <div id="orScratchingsText" class="orScratchValue">NIL</div>
+      </div>
+    </div>
+  </div>
+  <script src="/web/js/official_results.js"></script>
+</body>
+</html>

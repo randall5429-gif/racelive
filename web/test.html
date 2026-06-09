@@ -1,0 +1,94 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RSTC Debug – Show Runners</title>
+  <style>
+    body{font-family:Arial,sans-serif;margin:20px}
+    pre{background:#111;color:#0f0;padding:12px;overflow:auto;max-height:35vh}
+    table{border-collapse:collapse;width:100%;margin-top:12px}
+    th,td{border:1px solid #ddd;padding:6px;font-size:12px;white-space:nowrap}
+    th{background:#f4f4f4;position:sticky;top:0}
+    .wrap{white-space:normal;max-width:320px}
+    .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    button{padding:8px 12px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <h2>RSTC Debug – /api/runners</h2>
+
+  <div class="tools">
+    <button id="reload">Reload</button>
+    <span id="status"></span>
+  </div>
+
+  <h3>Raw JSON</h3>
+  <pre id="raw">Loading…</pre>
+
+  <h3>Table View</h3>
+  <div style="overflow:auto;max-height:50vh;border:1px solid #eee;">
+    <table id="tbl">
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    const RUNNERS_URL = "/api/runners";
+
+    function esc(s){
+      return String(s ?? "").replace(/[&<>"']/g, m => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      }[m]));
+    }
+
+    async function load(){
+      const status = document.getElementById("status");
+      const raw = document.getElementById("raw");
+      const tbl = document.getElementById("tbl");
+      const thead = tbl.querySelector("thead");
+      const tbody = tbl.querySelector("tbody");
+
+      status.textContent = "Loading…";
+      raw.textContent = "Loading…";
+      thead.innerHTML = "";
+      tbody.innerHTML = "";
+
+      try{
+        const r = await fetch(RUNNERS_URL);
+        if(!r.ok) throw new Error(`${RUNNERS_URL} failed (${r.status})`);
+        const d = await r.json();
+
+        raw.textContent = JSON.stringify(d, null, 2);
+
+        const headers = d.headers || (d.rows?.[0] ? Object.keys(d.rows[0]) : []);
+        const rows = d.rows || [];
+
+        thead.innerHTML = "<tr>" + headers.map(h=>`<th>${esc(h)}</th>`).join("") + "</tr>";
+
+        rows.forEach(row=>{
+          const tr = document.createElement("tr");
+          headers.forEach(h=>{
+            const td = document.createElement("td");
+            const v = row?.[h];
+            td.textContent = (v === null || v === undefined) ? "" : String(v);
+            if (String(v ?? "").length > 30) td.className = "wrap";
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+
+        status.textContent = `OK — ${rows.length} row(s), ${headers.length} column(s)`;
+      }catch(e){
+        status.textContent = "ERROR (see raw)";
+        raw.textContent = String(e);
+        console.error(e);
+      }
+    }
+
+    document.getElementById("reload").onclick = load;
+    load();
+  </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!-- web/racecard.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800;900&family=Exo:wght@400;600;700;800;900&display=block" rel="stylesheet">
+
+  <meta name="viewport" content="width=1920, initial-scale=1" />
+  <title>RSTC – Race Card</title>
+  <link rel="stylesheet" href="/web/css/racecard.css" />
+</head>
+<body>
+  <div id="wrap">
+
+    <!-- HEADER -->
+    <div id="header">
+      <div id="headerLeft">
+        <div id="raceNo">RACE</div>
+
+        <div id="raceTitleWrap">
+          <div id="raceTitleLine1"></div>
+          <div id="raceTitleLine2"></div>
+        </div>
+      </div>
+
+      <div id="raceMetaWrap">
+        <div id="raceMetaLine1"></div>
+        <div id="raceMetaLine2"></div>
+      </div>
+    </div>
+
+    <!-- CARD -->
+    <div id="card">
+
+      <!-- COLUMN HEADER -->
+      <div id="colHeader">
+        <div class="h-spacer"></div>
+        <div class="h-name">HORSE NAME</div>
+        <div class="h-mid" id="midH1">RTG</div>
+        <div class="h-jky" id="jkyH">JOCKEY</div>
+        <div class="h-end" id="endH1">J'WGT</div>
+      </div>
+
+      <!-- PAGES (A/B crossfade) -->
+      <div id="pages">
+        <div class="page show" id="pageA">
+          <div class="rows"></div>
+        </div>
+        <div class="page" id="pageB">
+          <div class="rows"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ANNOUNCEMENT -->
+    <div id="announcement" class="off">
+      <div id="announcementClip">
+        <div id="announcementTrack">
+          <div id="announcementText"></div>
+          <div id="announcementTextClone"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/web/js/racecard.js"></script>
+</body>
+</html>

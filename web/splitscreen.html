@@ -1,0 +1,210 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RSTC Split Screen</title>
+  <style>
+    :root{
+      --bg:#11161e;
+      --panel:#1a2230;
+      --panel2:#0f141b;
+      --text:#e8eef8;
+      --muted:#9fb0ca;
+      --line:#2b3850;
+      --accent:#0f8f32;
+    }
+    *{ box-sizing:border-box; }
+    html,body{ margin:0; height:100%; background:var(--bg); color:var(--text); font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif; }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:10;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 12px;
+      border-bottom:1px solid var(--line);
+      background:linear-gradient(180deg,#1a2230,#141b26);
+    }
+    .title{
+      font-weight:700;
+      letter-spacing:.4px;
+      margin-right:auto;
+    }
+    .btn{
+      background:#27354a;
+      color:var(--text);
+      border:1px solid #3a4b67;
+      border-radius:8px;
+      padding:8px 11px;
+      font-weight:600;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+    }
+    .btn:hover{ filter:brightness(1.08); }
+    .btn.ok{ background:var(--accent); border-color:#23ab48; }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(340px,1fr));
+      gap:10px;
+      padding:10px;
+      min-height:calc(100vh - 58px);
+      align-content:start;
+    }
+    .card{
+      border:1px solid var(--line);
+      border-radius:10px;
+      overflow:hidden;
+      background:var(--panel2);
+      min-height:300px;
+      display:flex;
+      flex-direction:column;
+    }
+    .cardHead{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      padding:8px 10px;
+      background:var(--panel);
+      border-bottom:1px solid var(--line);
+    }
+    .name{
+      font-size:13px;
+      color:var(--muted);
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.45px;
+    }
+    .open{
+      color:#bed2f0;
+      font-size:12px;
+      text-decoration:none;
+      border:1px solid #344966;
+      padding:4px 8px;
+      border-radius:7px;
+    }
+    .open:hover{ background:#243246; }
+
+    .view{
+      position:relative;
+      overflow:hidden;
+      background:#000;
+      flex:1;
+      min-height:220px;
+    }
+    iframe{
+      position:absolute;
+      top:0;
+      left:0;
+      border:0;
+      background:#000;
+      transform-origin:top left;
+    }
+
+    @media (max-width:1300px){
+      .grid{ grid-template-columns:repeat(2,minmax(320px,1fr)); }
+    }
+    @media (max-width:860px){
+      .grid{ grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="title">RSTC Split Screen</div>
+    <button class="btn ok" id="reloadAllBtn" type="button">Reload All</button>
+    <a class="btn" href="/panel" target="_blank" rel="noopener">Open Panel</a>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <div class="cardHead"><div class="name">Racecard</div><a class="open" href="/racecard" target="_blank" rel="noopener">Open</a></div>
+      <div class="view">
+        <iframe class="fitFrame" data-base-width="1920" data-base-height="1080" src="/racecard" title="Racecard"></iframe>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="cardHead"><div class="name">Before Race</div><a class="open" href="/before_race" target="_blank" rel="noopener">Open</a></div>
+      <div class="view">
+        <iframe class="fitFrame" data-base-width="1920" data-base-height="1080" src="/before_race" title="Before Race"></iframe>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="cardHead"><div class="name">During Race</div><a class="open" href="/during_race" target="_blank" rel="noopener">Open</a></div>
+      <div class="view">
+        <iframe class="fitFrame" data-base-width="1920" data-base-height="1080" src="/during_race" title="During Race"></iframe>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="cardHead"><div class="name">Parade</div><a class="open" href="/parade" target="_blank" rel="noopener">Open</a></div>
+      <div class="view">
+        <iframe class="fitFrame" data-base-width="1920" data-base-height="1080" src="/parade" title="Parade"></iframe>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="cardHead"><div class="name">Pre Results</div><a class="open" href="/pre_results" target="_blank" rel="noopener">Open</a></div>
+      <div class="view">
+        <iframe class="fitFrame" data-base-width="1920" data-base-height="1080" src="/pre_results" title="Pre Results"></iframe>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="cardHead"><div class="name">Official Results</div><a class="open" href="/official_results" target="_blank" rel="noopener">Open</a></div>
+      <div class="view">
+        <iframe class="fitFrame" data-base-width="1920" data-base-height="1080" src="/official_results" title="Official Results"></iframe>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const reloadBtn = document.getElementById("reloadAllBtn");
+    if(reloadBtn){
+      reloadBtn.addEventListener("click", () => {
+        document.querySelectorAll("iframe").forEach((f) => {
+          try{ f.contentWindow.location.reload(); }
+          catch(_){ f.src = f.src; }
+        });
+      });
+    }
+
+    function fitFrame(frame){
+      const view = frame.parentElement;
+      if(!view) return;
+      const baseW = Number(frame.dataset.baseWidth || 1920);
+      const baseH = Number(frame.dataset.baseHeight || 1080);
+      const w = view.clientWidth;
+      const h = view.clientHeight;
+      if(!w || !h || !baseW || !baseH) return;
+      const scale = Math.min(w / baseW, h / baseH);
+      const drawW = baseW * scale;
+      const drawH = baseH * scale;
+
+      frame.style.width = `${baseW}px`;
+      frame.style.height = `${baseH}px`;
+      frame.style.transform = `scale(${scale})`;
+      frame.style.left = `${Math.floor((w - drawW) / 2)}px`;
+      frame.style.top = `${Math.floor((h - drawH) / 2)}px`;
+    }
+
+    function fitAllFrames(){
+      document.querySelectorAll(".fitFrame").forEach(fitFrame);
+    }
+
+    window.addEventListener("resize", fitAllFrames);
+    window.addEventListener("load", fitAllFrames);
+    const ro = new ResizeObserver(() => fitAllFrames());
+    document.querySelectorAll(".view").forEach((v) => ro.observe(v));
+    setInterval(fitAllFrames, 1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!-- web/panel.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RSTC Control Panel</title>
+
+  <!-- ✅ moved styles into external css -->
+  <link rel="stylesheet" href="/web/css/panel.css">
+</head>
+
+<body>
+  <h2>RSTC Live Control Panel</h2>
+  <div id="currentRaceDisplay" class="currentRaceDisplay">Current race: (loading…)</div>
+
+  <!-- Tabs -->
+  <div class="tools">
+    <button class="tabBtn active" data-tab="racecard">Race Card</button>
+    <button class="tabBtn" data-tab="parade">Parade Ring</button>
+    <button class="tabBtn" data-tab="beforerace">Before Race</button>
+    <button class="tabBtn" data-tab="duringrace">During Race</button>
+    <button class="tabBtn" data-tab="preresults">Pre Results</button>
+    <button class="tabBtn" data-tab="officialresults">Official Results</button>
+    <button class="tabBtn" data-tab="tote">Tote SDL</button>
+  </div>
+
+  <!-- ================= RACE CARD TAB ================= -->
+  <div class="graphicsTab" id="tab-racecard">
+
+    <div class="stickyBar">
+      <div class="grid2">
+        <label>Auto loop</label><input id="autoLoop" type="checkbox">
+        <label>Seconds per view</label><input id="secondsPerView" type="number" min="1" value="8">
+        <label>Show EA rows</label><input id="showEA" type="checkbox">
+        <label>Announcement ON</label><input id="announcementOn" type="checkbox">
+
+        <label>Announcement speed</label>
+        <div class="sliderRow">
+          <input id="announcementSpeed" type="range" min="60" max="260" step="5" value="140">
+          <span id="announcementSpeedVal" class="sliderVal">140</span>
+        </div>
+
+        <label>Announcement text</label>
+        <textarea id="announcementText"></textarea>
+        <div class="small">If message is short repeat message with 20 space gap.</div>
+      </div>
+
+      <div class="tools">
+        <button id="saveState" class="ok">Save Panel Settings</button>
+        <button id="openOverlay" class="muted">Open Overlay</button>
+        <button id="rc_show" class="muted">Show Graphic</button>
+        <button id="rc_hide" class="muted is-hide">Hide Graphic</button>
+      </div>
+    </div>
+
+    <h3>Edit Race Meta</h3>
+
+    <div class="raceMetaLayout">
+      <div class="raceMetaLeft">
+        <div class="grid2">
+          <label>race_no</label><input id="meta_race_no">
+          <label>race_title</label><input id="meta_race_title">
+          <label>track</label><input id="meta_track">
+          <label>distance</label><input id="meta_distance">
+          <label>race_date</label><input id="meta_race_date">
+          <label>race_time</label><input id="meta_race_time">
+        </div>
+
+        <div class="tools">
+          <button id="reloadMeta">Reload meta</button>
+          <button id="saveMeta" class="ok">Save meta</button>
+        </div>
+      </div>
+
+      <div class="raceMetaRight">
+        <div class="panelCard compact">
+          <div class="panelCardTitle">Prepared Races</div>
+          <div class="tools">
+            <label class="inlineLabel" for="preppedRaceSelect">Load race</label>
+            <select id="preppedRaceSelect"></select>
+            <button id="btnLoadPrepped" class="muted">Load Prepped → Live</button>
+          </div>
+          <div class="small">Loads <code>data/prepped/raceX</code> into the live <code>race_meta.csv</code> and <code>race_runners.csv</code>.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Edit Runners</h3>
+    <div class="tools">
+      <button id="reloadRunners">Reload runners</button>
+      <button id="addRunner">Add runner</button>
+      <button id="addEA">Add EA</button>
+      <button id="autoSilkPaths">Auto silk paths</button>
+      <button id="saveRunners" class="ok">Save runners</button>
+    </div>
+
+    <div style="overflow:visible; max-height:none; border:1px solid #eee;">
+      <table id="runnersTable">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- ================= PARADE TAB ================= -->
+  <div class="graphicsTab hidden" id="tab-parade">
+    <h3>Parade Ring Controls</h3>
+
+    <div class="parade-toolbar">
+      <button id="paradeHide" class="muted">Hide Parade</button>
+      <span id="paradeStatus" class="small">Loading…</span>
+    </div>
+
+    <div id="parade-buttons"></div>
+    <div class="small">Click a horse number to put it ON AIR. Click the active one again to toggle OFF.</div>
+  </div>
+
+  <!-- ================= BEFORE RACE TAB ================= -->
+  <div class="graphicsTab hidden" id="tab-beforerace">
+    <h3>Before Race Controls</h3>
+
+    <div class="panelCard" id="br_overlayCard">
+      <div class="panelCardTitle">Overlay</div>
+
+      <div class="grid2 gridTight">
+        <label>Auto loop runners (by sort_no)</label>
+        <input id="br_autoLoop" type="checkbox">
+
+        <label>Seconds per view</label>
+        <div class="sliderRow">
+          <input id="br_secondsPerView" type="range" min="2" max="30" step="1" value="8">
+          <span id="br_secondsPerViewVal" class="sliderVal">8</span>
+        </div>
+      </div>
+
+      <div class="tools">
+        <button id="br_save" class="ok">Save Before Race</button>
+        <button id="br_open" class="muted">Open Before Race</button>
+        <button id="br_show" class="muted">Show Bottom Strip</button>
+        <button id="br_hide" class="muted is-hide">Hide Bottom Strip</button>
+      </div>
+    </div>
+
+    <div class="panelGrid2">
+      <!-- LEFT COLUMN -->
+      <div>
+
+        <div class="panelCard">
+          <div class="panelCardTitle">Sponsors / Late Scratchings (separate boxes, slide left)</div>
+
+          <div class="grid2 gridTight">
+            <label>Sponsor loop seconds</label>
+            <div class="sliderRow">
+              <input id="br_sponsorSeconds" type="range" min="2" max="30" step="1" value="6">
+              <span id="br_sponsorSecondsVal" class="sliderVal">6</span>
+            </div>
+          </div>
+          <div class="tools">
+            <button id="br_sponsorShow" class="muted">Show Sponsors</button>
+            <button id="br_sponsorHide" class="muted is-hide">Hide Sponsors</button>
+          </div>
+
+          <hr class="sep">
+
+          <div class="tools">
+            <button id="br_lateShow" class="muted">Show Late Scratchings</button>
+            <button id="br_lateHide" class="muted is-hide">Hide Late Scratchings</button>
+          </div>
+
+          <div class="panelRow">
+            <div class="panelColGrow">
+              <div class="small">Enter <b>label_no</b> only (example: 4). Graphic shows: <code>4 - Horse Name</code>.</div>
+              <div class="inlineAdd">
+                <input id="br_lateScratchAddInput" type="text" placeholder="label_no">
+                <button id="br_lateScratchAddBtn" class="muted">Add</button>
+              </div>
+              <div id="br_lateScratchList" class="pillList"></div>
+              <div class="small">If ON with none added, graphic will show <b>No Late Scratchings</b>.</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="panelCard">
+          <div class="panelCardTitle">Selections (manual, loopable sets)</div>
+          <div class="small">Each set: <b>&lt;Whoever&gt; Selections</b> + 4 label_no picks. Tick to include in loop.</div>
+
+          <div class="tools">
+            <button id="br_selAddSet" class="muted">Add Selection Set</button>
+          </div>
+
+          <div id="br_selSetsWrap" class="setsWrap"></div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div>
+
+        <div class="panelCard">
+          <div class="panelCardTitle">Minutes to Race (slides in from left, out to left)</div>
+
+          <div class="grid2 gridTight">
+            <label>Countdown start</label>
+            <div class="sliderRow">
+              <input id="mtr_start_seconds" type="range" min="0" max="900" step="1" value="300">
+              <span id="mtr_start_secondsVal" class="sliderVal">05:00</span>
+            </div>
+          </div>
+
+          <div class="grid2 gridTight">
+            <label>Live countdown</label>
+            <div class="mtrAdjustTools">
+              <div id="mtr_live_time" class="mtrLiveTime">05:00</div>
+              <button id="mtr_minus_5" class="muted">-5s</button>
+              <button id="mtr_plus_5" class="muted">+5s</button>
+            </div>
+          </div>
+
+          <div class="tools">
+            <button id="mtr_show" class="muted">Show Countdown</button>
+            <button id="mtr_hide" class="muted is-hide">Hide Countdown</button>
+          </div>
+
+          <div class="small">
+            When the graphic is live, the countdown above follows it and the slider or +/- buttons can retime it live.
+            Title uses race number from meta: <code>MINUTES TO RACE (race_no)</code>.
+          </div>
+        </div>
+
+        <div class="panelCard">
+          <div class="panelCardTitle">Before Race Announcement (behind countdown, slides in/out vertically)</div>
+
+          <div class="grid2 gridTight">
+            <label>Announcement speed</label>
+            <div class="sliderRow">
+              <input id="br_announcementSpeed" type="range" min="60" max="260" step="5" value="140">
+              <span id="br_announcementSpeedVal" class="sliderVal">140</span>
+            </div>
+
+            <label>Announcement text</label>
+            <textarea id="br_announcementText"></textarea>
+            <div class="small">If message is short repeat message with 20 space gap.</div>
+          </div>
+          <div class="tools">
+            <button id="br_annShow" class="muted">Show Announcement</button>
+            <button id="br_annHide" class="muted is-hide">Hide Announcement</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= DURING RACE TAB ================= -->
+  <div class="graphicsTab hidden" id="tab-duringrace">
+    <h3>During Race Controls</h3>
+
+    <div class="panelCard" id="dr_overlayCard">
+      <div class="panelCardTitle">Overlay</div>
+
+      <div class="grid2 gridTight">
+        <label>Show During Race</label>
+        <input id="dr_visible" type="checkbox">
+      </div>
+
+      <div class="tools">
+        <button id="dr_save" class="ok">Save During Race</button>
+        <button id="dr_open" class="muted">Open During Race</button>
+      </div>
+    </div>
+
+    <div class="panelCard">
+      <div class="panelCardTitle">Stopwatch</div>
+      <div class="tools">
+        <button id="dr_timerStart" class="ok">Start</button>
+        <button id="dr_timerStop" class="muted">Stop</button>
+      </div>
+    </div>
+
+    <div class="panelCard">
+      <div class="panelCardTitle">Placings (click in order)</div>
+      <div class="tools">
+        <button id="dr_placeSave" class="ok">Save</button>
+        <button id="dr_placeClear" class="danger">Clear All</button>
+        <button id="dr_placeShow" class="muted">Show Graphic</button>
+        <button id="dr_placeHide" class="muted is-hide">Hide Graphic</button>
+      </div>
+      <div id="dr_placingsGrid" class="drPlacingsGrid"></div>
+    </div>
+
+    <div class="panelCard">
+      <div class="panelCardTitle">Unofficial Winner</div>
+      <div class="grid2 gridTight">
+        <label>Horse Number</label>
+        <div id="dr_winnerButtons" class="pillList"></div>
+      </div>
+      <div id="dr_winnerPreview" class="drWinnerPreview">[Label_No] [Horse_Name]</div>
+      <div class="tools">
+        <button id="dr_winnerShow" class="muted">Show Graphic</button>
+        <button id="dr_winnerHide" class="muted is-hide">Hide Graphic</button>
+      </div>
+    </div>
+
+    <div class="panelCard">
+      <div class="panelCardTitle">Unofficial Placings</div>
+      <div class="tools">
+        <button id="dr_unoffClear" class="danger">Clear All</button>
+        <button id="dr_unoffShow" class="muted">Show Graphic</button>
+        <button id="dr_unoffHide" class="muted is-hide">Hide Graphic</button>
+      </div>
+      <div id="dr_unoffGrid" class="drPlacingsGrid"></div>
+    </div>
+  </div>
+
+  <!-- ================= PRE RESULTS TAB ================= -->
+  <div class="graphicsTab hidden" id="tab-preresults">
+    <h3>Pre Results Controls</h3>
+
+    <div class="panelCard">
+      <div class="panelCardTitle">Unofficial Winner</div>
+      <div class="tools">
+        <button id="pr_winnerShow" class="muted">Show Graphic</button>
+        <button id="pr_winnerHide" class="muted is-hide">Hide Graphic</button>
+      </div>
+    </div>
+
+    <div class="panelCard">
+      <div class="panelCardTitle">Unofficial Placings</div>
+      <div class="tools">
+        <button id="pr_unoffShow" class="muted">Show Graphic</button>
+        <button id="pr_unoffHide" class="muted is-hide">Hide Graphic</button>
+      </div>
+    </div>
+
+    <div class="panelCard">
+      <div class="panelCardTitle">Full Unofficial Placings</div>
+      <div class="tools">
+        <button id="pr_clear" class="danger">Clear All</button>
+        <button id="pr_show" class="muted">Show Graphic (Box)</button>
+        <button id="pr_show_full" class="muted">Show Graphic (Full)</button>
+        <button id="pr_hide" class="muted is-hide">Hide Both</button>
+        <button id="pr_export_csv" class="muted">Export CSV</button>
+        <button id="pr_export_jpg" class="muted">Export JPG</button>
+      </div>
+      <div id="pr_resultsGrid" class="prResultsTable"></div>
+    </div>
+  </div>
+
+  <!-- ================= OFFICIAL RESULTS TAB ================= -->
+  <div class="graphicsTab hidden" id="tab-officialresults">
+    <h3>Official Results Controls</h3>
+
+    <div class="panelCard">
+      <div class="panelCardTitle">Header Meta</div>
+      <div class="grid2 gridTight">
+        <label>Race No</label><input id="or_meta_race_no" type="text">
+        <label>Race Title</label><input id="or_meta_race_title" type="text">
+        <label>Clear Status</label>
+        <div>
+          <div id="or_clearStatusButtons" class="orStatusButtons"></div>
+          <input id="or_meta_clear_status" type="hidden">
+        </div>
+        <label>Scratchings</label><input id="or_meta_scratchings" type="text" placeholder="4 - HORSE, 8 - HORSE">
+      </div>
+      <div class="tools">
+        <button id="or_meta_save" class="ok">Save Official Results</button>
+        <button id="or_meta_load_current" class="muted">Load Current Race</button>
+        <button id="or_open" class="muted">Open Official Results</button>
+        <button id="or_show" class="muted">Show Graphic</button>
+        <button id="or_hide" class="muted is-hide">Hide Graphic</button>
+      </div>
+    </div>
+
+    <div class="panelCard">
+      <div class="panelCardTitle">Pools (editable)</div>
+      <div class="tools">
+        <button id="or_pool_add" class="muted">Add Pool</button>
+        <button id="or_pool_clear" class="danger">Clear Pools</button>
+      </div>
+      <div id="or_poolsGrid" class="orPoolsGrid"></div>
+      <div class="small">Carry forward will display <b>C/F</b> instead of payout.</div>
+    </div>
+
+    <div class="panelCard">
+      <div class="panelCardTitle">Quick Notes</div>
+      <div class="tools">
+        <button id="or_notes_clear" class="muted">Clear Notes</button>
+      </div>
+      <div id="or_notes_empty" class="small">Notes created here are panel-only and do not affect the graphics.</div>
+      <div id="or_notes_list" class="orNotesList"></div>
+    </div>
+
+  </div>
+
+  <!-- ================= TOTE SDL TAB ================= -->
+  <div class="graphicsTab hidden" id="tab-tote">
+    <h3>Tote SDL Test Feed</h3>
+
+    <div class="panelCard">
+      <div class="panelCardTitle">Message Ingest</div>
+      <div class="grid2 gridTight">
+        <label>Raw SDL</label>
+        <textarea id="tote_sdl_input" class="toteTextArea" placeholder="Paste STX/ETX SDL messages here"></textarea>
+
+        <label>Apply to graphics</label>
+        <input id="tote_apply" type="checkbox">
+      </div>
+
+      <div class="tools">
+        <button id="tote_parse" class="muted">Parse Only</button>
+        <button id="tote_ingest" class="ok">Ingest</button>
+        <button id="tote_clear" class="muted">Clear</button>
+      </div>
+
+      <pre id="tote_output" class="toteOutput">(no SDL parsed)</pre>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="/web/js/panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!-- web/duringrace.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RSTC During Race</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/web/css/duringrace.css">
+</head>
+<body>
+  <div id="stage">
+    <div id="drStopwatch" class="drStopwatch is-hidden">
+      <div class="swTime" id="swTime">00:00,00</div>
+    </div>
+
+    <div id="drPlacings" class="drPlacings is-hidden">
+      <div class="placingCard" data-pos="1">
+        <div class="posLabel">1st</div>
+        <div class="placingRow">
+          <div class="silkFrame">
+            <img class="silkImg" alt="silk">
+          </div>
+          <div class="horseNo">--</div>
+        </div>
+      </div>
+      <div class="placingCard" data-pos="2">
+        <div class="posLabel">2nd</div>
+        <div class="placingRow">
+          <div class="silkFrame">
+            <img class="silkImg" alt="silk">
+          </div>
+          <div class="horseNo">--</div>
+        </div>
+      </div>
+      <div class="placingCard" data-pos="3">
+        <div class="posLabel">3rd</div>
+        <div class="placingRow">
+          <div class="silkFrame">
+            <img class="silkImg" alt="silk">
+          </div>
+          <div class="horseNo">--</div>
+        </div>
+      </div>
+      <div class="placingCard" data-pos="4">
+        <div class="posLabel">4th</div>
+        <div class="placingRow">
+          <div class="silkFrame">
+            <img class="silkImg" alt="silk">
+          </div>
+          <div class="horseNo">--</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="drWinner" class="drWinner is-hidden">
+      <div class="winnerBadge">
+        <div class="winnerNo" id="winnerNo">--</div>
+      </div>
+      <div class="winnerBody">
+        <div class="winnerTag">UNOFFICIAL WINNER</div>
+        <div class="winnerName" id="winnerName">-</div>
+      </div>
+    </div>
+
+    <div id="drUnofficial" class="drUnofficial is-hidden">
+      <div class="unoffBadge">
+        <div class="unoffLabel">UNOFFICIAL</div>
+        <div class="unoffSub">PLACINGS</div>
+      </div>
+      <div class="unoffBoxes">
+        <div class="unoffBox" data-pos="1"><span class="unoffNo">--</span></div>
+        <div class="unoffBox" data-pos="2"><span class="unoffNo">--</span></div>
+        <div class="unoffBox" data-pos="3"><span class="unoffNo">--</span></div>
+        <div class="unoffBox" data-pos="4"><span class="unoffNo">--</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/web/js/duringrace.js"></script>
+</body>
+</html>
